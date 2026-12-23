@@ -46,7 +46,7 @@ That is a trade-off. If your free shipping is real, you will have to say so and 
 
 - **It was not prettier.** The automatic runs tied on looks, and the polish command scored slightly lower.
 - **It cost more.** About 26% more per run in automatic mode, and 35% more with the command.
-- **It still made mistakes.** One run changed the brand's berry buttons to near-black and reported that the colours were kept. It happened again when we checked the trimmed edition, so it is not fixed. In several runs, keyboard users could not reach the sold-out shade.
+- **It still made mistakes.** Two of the six runs made the main buttons near-black instead of the shop's berry accent colour, and one of them reported that the colours were kept. It happened again when we checked the trimmed edition, so it is not fixed. In several runs, keyboard users could not reach the sold-out shade.
 
 ## Why you should be a little sceptical
 
@@ -66,3 +66,5 @@ UXPolish is free and open source under the MIT licence: [github.com/aseel1/uxpol
 ```
 
 *Written with the help of AI, from the recorded test results.*
+
+*Corrected on 23 December 2026: an earlier version said one run had near-black buttons. It was two.*
