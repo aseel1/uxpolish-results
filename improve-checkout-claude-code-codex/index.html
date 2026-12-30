@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Improve a store checkout with Claude Code or Codex</title>
+<meta name="description" content="A nine-step checkout UX checklist, prompts you can paste into Claude Code or Codex, and a free plugin that applies them without inventing prices or shipping rates.">
+<link rel="canonical" href="https://aseel1.github.io/uxpolish-results/improve-checkout-claude-code-codex/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1016);--ink:light-dark(#24121b,#f8eaf0);--soft:light-dark(#fbeaf0,#2c1822);--line:light-dark(#dfc3ce,#5a3546);--berry:light-dark(#9c1f4d,#ff9dbd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header,section,footer{padding:clamp(32px,5vw,68px) max(5vw,16px)}
+header{background:#8a1a43;color:#fff}
+header>div,section>div,footer>div{max-width:1140px;margin:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
+header .two{align-items:center}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.06;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.12;margin:0 0 14px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 4px}p{margin:0 0 14px;max-width:66ch}
+a{color:var(--berry)}header a{color:#fff}a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:#fff;color:#8a1a43;font-weight:700;border-radius:6px;text-decoration:none;margin-top:6px}
+.slip{background:#fff;color:#24121b;padding:24px;border-radius:8px;box-shadow:12px 12px 0 #5e0f2c}
+.slip p{display:flex;justify-content:space-between;gap:16px;margin:0;padding:11px 0;border-bottom:1px solid #ecd6de}
+.slip .t{font-weight:700;font-size:20px;border:0}.slip .b{display:block;text-align:center;background:#8a1a43;color:#fff;font-weight:700;padding:13px;border-radius:6px;border:0}
+.slip small{display:block;margin-top:12px;font-size:14px;color:#6b4a58}
+.tint{background:var(--soft)}
+ol.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+ol.steps li{border-top:2px solid var(--berry);padding-top:12px}ol.steps p{margin:0}
+.code{position:relative;margin:0 0 20px}pre{margin:0;padding:18px;background:#24121b;color:#fbeaf0;border-radius:8px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button{font:500 15px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 16px;margin-top:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}th{font-weight:700}
+td:nth-child(n+2){font-variant-numeric:tabular-nums}
+ul{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px;max-width:66ch}.steps li{max-width:none}
+footer{font-size:15px;border-top:1px solid var(--line)}
+</style></head><body>
+<header><div class="two"><div>
+<h1>How to improve a store checkout with Claude Code or Codex</h1>
+<p>Ask an AI coding agent to polish a checkout and it can make the page look better while guessing at the parts that matter: the delivery price, the discount, the total.</p>
+<p>This guide gives you a checklist, prompts to paste, and a free plugin that applies them.</p>
+<a class="go" href="#prompts">Get the prompts</a></div>
+<div class="slip" role="img" aria-label="Example order summary: product 89 shekels, delivery price not listed, total before delivery 89 shekels">
+<p><span>Velvet lipstick, 1</span><span>₪89</span></p><p><span>Delivery</span><span>Price not listed</span></p><p class="t"><span>Total before delivery</span><span>₪89</span></p><span class="b">Continue to delivery</span>
+<small>An example of an honest summary. The shop never gave a delivery price, so the page says so instead of showing “Free”.</small></div>
+</div></header>
+
+<section><div><h2>Why the total deserves the most care</h2>
+<div class="two"><p>In Baymard’s survey of online shoppers, 40% of those who left during checkout, other than people just browsing, said extra costs such as shipping, tax and fees were too high. 18% left because the site wanted an account, and 12% because they couldn’t see the total cost up front. <a href="https://baymard.com/blog/cart-abandonment-rate">See Baymard’s figures</a>.</p>
+<p>These are problems of facts and flow, not decoration. An agent can fix the flow from your code. It can’t know your delivery rates, so it should ask you for them.</p></div></div></section>
+
+<section class="tint"><div><h2>A nine-step checkout checklist</h2><p>Walk through the purchase in the order your buyer does.</p>
+<ol class="steps">
+<li><h3>Cart</h3><p>The option, picture, price and quantity match what was added, and every total updates together.</p></li>
+<li><h3>Getting in</h3><p>A first-time buyer can order as a guest, and that path is the easiest to see.</p></li>
+<li><h3>Details</h3><p>Ask only for what the order needs. Keep labels visible, and open the number keypad for number fields.</p></li>
+<li><h3>Delivery</h3><p>Each method shows its price beside it. If a price is missing, say so. Never show it as zero.</p></li>
+<li><h3>Total</h3><p>The summary, the pay button and the amount sent for payment all match, with delivery counted once.</p></li>
+<li><h3>Consent</h3><p>Buyers can read the terms before they pay. Marketing boxes start unticked.</p></li>
+<li><h3>Errors</h3><p>Take the buyer to the first problem, say how to fix it, and keep everything they typed.</p></li>
+<li><h3>Payment</h3><p>The button shows progress and ignores a second press. A declined card can be tried again.</p></li>
+<li><h3>Confirmation</h3><p>Say “order placed” only when the order service confirms it, and show the real order number.</p></li>
+</ol></div></section>
+
+<section id="prompts"><div><h2>Prompts you can paste</h2><p>These work in Claude Code or Codex, with or without a plugin. Run them on a branch or a copy, never against live payments.</p>
+<div class="two"><div><h3>Start with a review</h3><div class="code"><pre>Review the cart and checkout in this project. Don't edit any files.
+Walk through it as a first-time buyer on a phone: cart, guest checkout, details, delivery, total, consent, errors, payment, confirmation.
+For each problem, give the file and line, what the buyer experiences and the smallest fix.
+Check that the total on screen is the same amount we send for payment.
+List any price, delivery rate or policy that is missing or contradicts itself. Don't guess it.</pre><button>Copy the review prompt</button></div></div>
+<div><h3>Then fix what it found</h3><div class="code"><pre>Fix the problems you proved in the code, starting with anything that blocks a purchase or shows a wrong amount.
+Keep our brand colours, navigation, analytics and working controls.
+Never invent a price, discount, delivery rate, stock level, review or policy. Leave those as questions for me.
+Then test the empty form, a declined card and a double press on the pay button, and tell me what you did not test.</pre><button>Copy the fix prompt</button></div></div></div></div></section>
+
+<section class="tint"><div><h2>Or let a plugin carry the rules</h2>
+<p>UXPolish is our free, open-source plugin. It gives the agent 259 UX rules, including this checkout walk, so you don’t have to paste them each time. It contains instructions only: no programs, and nothing sent anywhere.</p>
+<div class="two"><div><h3>Claude Code</h3><div class="code"><pre>/plugin marketplace add aseel1/uxpolish
+/plugin install uxpolish@uxpolish</pre><button>Copy the Claude Code commands</button></div><p>Start a new session, then run <code>/uxpolish:checkout-ux review</code> followed by your checkout folder.</p></div>
+<div><h3>Codex</h3><div class="code"><pre>codex plugin marketplace add aseel1/uxpolish-codex
+codex plugin add uxpolish@uxpolish</pre><button>Copy the Codex commands</button></div><p>Start a new session, type <code>$</code>, pick the checkout-ux skill and name your checkout folder.</p></div></div>
+<p>It reviews unless you ask it to improve. Source: <a href="https://github.com/aseel1/uxpolish">Claude Code version</a> and <a href="https://github.com/aseel1/uxpolish-codex">Codex version</a>.</p></div></section>
+
+<section><div class="two"><div><h2>What happened when we tested it</h2>
+<p>We had Claude Code improve the same fictional shop nine times: three times without UXPolish and six times with it.</p>
+<table><thead><tr><th>Average result</th><th>Without</th><th>With, automatic</th></tr></thead><tbody>
+<tr><td>Usability score, out of 30</td><td>22.2</td><td>29.8</td></tr><tr><td>Looks, out of 10</td><td>8.3</td><td>8.3</td></tr><tr><td>Cost per run</td><td>$3.40</td><td>$4.29</td></tr></tbody></table></div>
+<div><h3>The clearest difference</h3><p>The three runs without the plugin made up 10 business details, such as free delivery and a discount. The six runs with it made up none.</p>
+<h3>What to keep in mind</h3><ul><li>This is our own test, on a shop we also used to tune the plugin. Expect a smaller gap on yours.</li><li>AI did the scoring.</li><li>Two of the six plugin runs turned the main buttons near-black instead of the shop’s accent colour.</li><li>The runs used a beta, 1.3.2, in Claude Code. We have not run this test in Codex, or on the newer checkout-only command.</li></ul>
+<p><a href="https://github.com/aseel1/uxpolish-results">Read the full results and limits</a></p></div></div></section>
+
+<section class="tint"><div><h2>Common questions</h2><div class="two">
+<div><h3>Can Claude Code or Codex review a checkout without changing it?</h3><p>Yes. Say “don’t edit any files”, as the first prompt does. The plugin’s checkout review is read-only by default.</p>
+<h3>Will it raise my conversion rate?</h3><p>We haven’t measured that. Our test covered usability problems and made-up facts, not sales.</p></div>
+<div><h3>Does it work with my store platform?</h3><p>It works on code the agent can read and edit. A hosted checkout that you can’t edit can still be reviewed only as far as its settings and theme files show.</p>
+<h3>Does it replace testing with real buyers?</h3><p>No. It catches known problems early. Watch a few people buy something before you rely on it.</p></div></div></div></section>
+
+<footer><div><p>Made by UXPolish, which also makes the plugin described here. Written with the help of AI. December 2026.</p></div></footer>
+<script>{for(const b of document.querySelectorAll('.code button')){const label=b.textContent;b.addEventListener('click',async()=>{const p=b.previousElementSibling;try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(p);b.textContent='Selected, now copy'}setTimeout(()=>b.textContent=label,2000)})}}</script>
+</body></html>
