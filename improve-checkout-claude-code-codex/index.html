@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Improve a store checkout with Claude Code or Codex</title>
-<meta name="description" content="A nine-step checkout UX checklist, prompts you can paste into Claude Code or Codex, and a free plugin that applies them without inventing prices or shipping rates.">
+<meta name="description" content="A nine-step checkout UX checklist, prompts you can paste into Claude Code or Codex, and free plugins that apply them without inventing prices or shipping rates.">
 <link rel="canonical" href="https://aseel1.github.io/uxpolish-results/improve-checkout-claude-code-codex/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>
@@ -36,7 +36,7 @@ footer{font-size:15px;border-top:1px solid var(--line)}
 <header><div class="two"><div>
 <h1>How to improve a store checkout with Claude Code or Codex</h1>
 <p>Ask an AI coding agent to polish a checkout and it can make the page look better while guessing at the parts that matter: the delivery price, the discount, the total.</p>
-<p>This guide gives you a checklist, prompts to paste, and a free plugin that applies them.</p>
+<p>This guide gives you a checklist, prompts to paste, and free plugins that apply them.</p>
 <a class="go" href="#prompts">Get the prompts</a></div>
 <div class="slip" role="img" aria-label="Example order summary: product 89 shekels, delivery price not listed, total before delivery 89 shekels">
 <p><span>Velvet lipstick, 1</span><span>₪89</span></p><p><span>Delivery</span><span>Price not listed</span></p><p class="t"><span>Total before delivery</span><span>₪89</span></p><span class="b">Continue to delivery</span>
@@ -72,27 +72,33 @@ Never invent a price, discount, delivery rate, stock level, review or policy. Le
 Then test the empty form, a declined card and a double press on the pay button, and tell me what you did not test.</pre><button>Copy the fix prompt</button></div></div></div></div></section>
 
 <section class="tint"><div><h2>Or let a plugin carry the rules</h2>
-<p>UXPolish is our free, open-source plugin. It gives the agent 259 UX rules, including this checkout walk, so you don’t have to paste them each time. It contains instructions only: no programs, and nothing sent anywhere.</p>
-<div class="two"><div><h3>Claude Code</h3><div class="code"><pre>/plugin marketplace add aseel1/uxpolish
-/plugin install uxpolish@uxpolish</pre><button>Copy the Claude Code commands</button></div><p>Start a new session, then run <code>/uxpolish:checkout-ux review</code> followed by your checkout folder.</p></div>
-<div><h3>Codex</h3><div class="code"><pre>codex plugin marketplace add aseel1/uxpolish-codex
-codex plugin add uxpolish@uxpolish</pre><button>Copy the Codex commands</button></div><p>Start a new session, type <code>$</code>, pick the checkout-ux skill and name your checkout folder.</p></div></div>
-<p>It reviews unless you ask it to improve. Source: <a href="https://github.com/aseel1/uxpolish">Claude Code version</a> and <a href="https://github.com/aseel1/uxpolish-codex">Codex version</a>.</p></div></section>
+<p>We make two free, open-source plugins, so you don’t have to paste the rules each time. Both are plain instructions: they run no programs and send nothing anywhere. Pick one, because UXPolish already covers checkout too.</p>
+<div class="two"><div><h3>Checkout UX: Cart &amp; Payment Review</h3><p>For the cart and checkout only: 18 checks that follow the amount from the cart to the pay button to the order that is sent. It stays out of all other work.</p>
+<p>In Claude Code:</p><div class="code"><pre>/plugin marketplace add aseel1/checkout-ux
+/plugin install checkout-ux@checkout-ux</pre><button>Copy the Claude Code commands</button></div>
+<p>In Codex or another assistant that supports agent skills:</p><div class="code"><pre>npx skills add aseel1/checkout-ux</pre><button>Copy the skills command</button></div>
+<p>Start a new session and ask: “Review our checkout.” <a href="https://github.com/aseel1/checkout-ux">See the source</a>.</p></div>
+<div><h3>UXPolish, for the whole shop or app</h3><p>259 UX rules for product pages, forms, navigation, mobile and more, with the checkout included.</p>
+<p>In Claude Code:</p><div class="code"><pre>/plugin marketplace add aseel1/uxpolish
+/plugin install uxpolish@uxpolish</pre><button>Copy the UXPolish commands for Claude Code</button></div>
+<p>In Codex:</p><div class="code"><pre>codex plugin marketplace add aseel1/uxpolish-codex
+codex plugin add uxpolish@uxpolish</pre><button>Copy the UXPolish commands for Codex</button></div>
+<p>See the source for <a href="https://github.com/aseel1/uxpolish">Claude Code</a> and <a href="https://github.com/aseel1/uxpolish-codex">Codex</a>.</p></div></div></div></section>
 
-<section><div class="two"><div><h2>What happened when we tested it</h2>
+<section><div class="two"><div><h2>What happened when we tested UXPolish</h2>
 <p>We had Claude Code improve the same fictional shop nine times: three times without UXPolish and six times with it.</p>
 <table><thead><tr><th>Average result</th><th>Without</th><th>With, automatic</th></tr></thead><tbody>
 <tr><td>Usability score, out of 30</td><td>22.2</td><td>29.8</td></tr><tr><td>Looks, out of 10</td><td>8.3</td><td>8.3</td></tr><tr><td>Cost per run</td><td>$3.40</td><td>$4.29</td></tr></tbody></table></div>
 <div><h3>The clearest difference</h3><p>The three runs without the plugin made up 10 business details, such as free delivery and a discount. The six runs with it made up none.</p>
-<h3>What to keep in mind</h3><ul><li>This is our own test, on a shop we also used to tune the plugin. Expect a smaller gap on yours.</li><li>AI did the scoring.</li><li>Two of the six plugin runs turned the main buttons near-black instead of the shop’s accent colour.</li><li>The runs used a beta, 1.3.2, in Claude Code. We have not run this test in Codex, or on the newer checkout-only command.</li></ul>
+<h3>What to keep in mind</h3><ul><li>This is our own test, on a shop we also used to tune the plugin. Expect a smaller gap on yours.</li><li>AI did the scoring.</li><li>Two of the six plugin runs turned the main buttons near-black instead of the shop’s accent colour.</li><li>The runs used a beta, 1.3.2, in Claude Code. We have not run this test in Codex.</li><li>These numbers are not for Checkout UX. It is new, and we have only tried it twice, on the same fictional shop.</li></ul>
 <p><a href="https://github.com/aseel1/uxpolish-results">Read the full results and limits</a></p></div></div></section>
 
 <section class="tint"><div><h2>Common questions</h2><div class="two">
-<div><h3>Can Claude Code or Codex review a checkout without changing it?</h3><p>Yes. Say “don’t edit any files”, as the first prompt does. The plugin’s checkout review is read-only by default.</p>
+<div><h3>Can Claude Code or Codex review a checkout without changing it?</h3><p>Yes. Say “don’t edit any files”, as the first prompt does. A review with Checkout UX changes nothing either.</p>
 <h3>Will it raise my conversion rate?</h3><p>We haven’t measured that. Our test covered usability problems and made-up facts, not sales.</p></div>
 <div><h3>Does it work with my store platform?</h3><p>It works on code the agent can read and edit. A hosted checkout that you can’t edit can still be reviewed only as far as its settings and theme files show.</p>
 <h3>Does it replace testing with real buyers?</h3><p>No. It catches known problems early. Watch a few people buy something before you rely on it.</p></div></div></div></section>
 
-<footer><div><p>Made by UXPolish, which also makes the plugin described here. Written with the help of AI. December 2026.</p></div></footer>
+<footer><div><p>Made by UXPolish, which also makes both plugins described here. Written with the help of AI. December 2026.</p></div></footer>
 <script>{for(const b of document.querySelectorAll('.code button')){const label=b.textContent;b.addEventListener('click',async()=>{const p=b.previousElementSibling;try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(p);b.textContent='Selected, now copy'}setTimeout(()=>b.textContent=label,2000)})}}</script>
 </body></html>
