@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to do a UX review with Claude Code or Codex</title>
+<meta name="description" content="A UX review prompt for Claude Code and Codex, a ten-point checklist, and a free plugin that reviews your pages, forms and flows without changing your files.">
+<link rel="canonical" href="https://aseel1.github.io/uxpolish-results/ux-review-claude-code-codex/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1016);--ink:light-dark(#24121b,#f8eaf0);--soft:light-dark(#fbeaf0,#2c1822);--line:light-dark(#dfc3ce,#5a3546);--berry:light-dark(#9c1f4d,#ff9dbd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header,section,footer{padding:clamp(32px,5vw,68px) max(5vw,16px)}
+header{background:#8a1a43;color:#fff}
+header>div,section>div,footer>div{max-width:1140px;margin:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
+header .two{align-items:center}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.06;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.12;margin:0 0 14px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 4px}p{margin:0 0 14px;max-width:66ch}
+a{color:var(--berry)}header a{color:#fff}a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:#fff;color:#8a1a43;font-weight:700;border-radius:6px;text-decoration:none;margin-top:6px}
+.slip{background:#fff;color:#24121b;padding:24px;border-radius:8px;box-shadow:12px 12px 0 #5e0f2c}
+.slip p{display:flex;justify-content:space-between;gap:16px;margin:0;padding:11px 0;border-bottom:1px solid #ecd6de}
+.slip .t{font-weight:700;font-size:20px;border:0}.slip .b{display:block;text-align:center;background:#8a1a43;color:#fff;font-weight:700;padding:13px;border-radius:6px;border:0}
+.slip small{display:block;margin-top:12px;font-size:14px;color:#6b4a58}
+.tint{background:var(--soft)}
+ol.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+ol.steps li{border-top:2px solid var(--berry);padding-top:12px}ol.steps p{margin:0}
+.code{position:relative;margin:0 0 20px}pre{margin:0;padding:18px;background:#24121b;color:#fbeaf0;border-radius:8px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button{font:500 15px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 16px;margin-top:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}th{font-weight:700}
+td:nth-child(n+2){font-variant-numeric:tabular-nums}
+ul{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px;max-width:66ch}.steps li{max-width:none}
+footer{font-size:15px;border-top:1px solid var(--line)}
+.slip dl{margin:0}.slip dt{font-weight:700;padding-top:12px}.slip dd{margin:0;padding:0 0 12px;border-bottom:1px solid #ecd6de;overflow-wrap:anywhere}
+</style></head><body>
+<header><div class="two"><div>
+<h1>How to do a UX review with Claude Code or Codex</h1>
+<p>An AI coding agent can read every screen in your project and point to the line that causes a usability problem. Asked loosely, it tends to hand back general advice instead.</p>
+<p>This guide gives you a prompt that asks for evidence, a ten-point checklist, and a free plugin that carries the rules for you.</p>
+<a class="go" href="#prompts">Get the review prompt</a></div>
+<div class="slip"><dl>
+<dt>Problem</dt><dd>A failed sign-up clears the whole form.</dd>
+<dt>Where</dt><dd>signup-form.tsx, line 84</dd>
+<dt>What the person experiences</dt><dd>They type six fields again because of one wrong digit.</dd>
+<dt>Smallest fix</dt><dd>Keep the values and move to the field with the error.</dd></dl>
+<small>A made-up example of a useful finding: a place, a consequence and a fix.</small></div>
+</div></header>
+
+<section><div><h2>What an AI review can and can’t see</h2>
+<div class="two"><div><h3>It can read the code</h3><p>That covers labels, error messages, disabled buttons, heading order, keyboard access, and whether a button does anything at all. It can also follow a whole flow across many files.</p></div>
+<div><h3>It can’t watch people</h3><p>It doesn’t know where your visitors hesitate or what they expected. Unless it opens the page in a browser, it hasn’t seen the layout either. Ask it to say what it didn’t check.</p></div></div></div></section>
+
+<section class="tint"><div><h2>A ten-point UX review checklist</h2><p>Use it on one screen or one flow at a time. Small reviews give more specific findings.</p>
+<ol class="steps">
+<li><h3>Main action</h3><p>Each screen has one clear main button. The others look quieter.</p></li>
+<li><h3>Button words</h3><p>Buttons name what happens, such as “Save address”, rather than “OK” or “Submit”.</p></li>
+<li><h3>Form labels</h3><p>Every field keeps a visible label, even after someone starts typing.</p></li>
+<li><h3>Errors</h3><p>After a failed save, everything typed is still there and the first problem is in view, with a way to fix it.</p></li>
+<li><h3>Empty and failed states</h3><p>“Nothing found” and “couldn’t load” are different messages, each with a next step.</p></li>
+<li><h3>Feedback</h3><p>Success is confirmed where the person is looking, not only in a message that disappears.</p></li>
+<li><h3>Colour and contrast</h3><p>Text is easy to read, and colour is never the only sign that something is wrong or selected.</p></li>
+<li><h3>Keyboard</h3><p>Everything can be reached and used without a mouse, and you can see where you are.</p></li>
+<li><h3>Phone</h3><p>Buttons are easy to tap, about 44 pixels high, and nothing runs off a screen 320 pixels wide.</p></li>
+<li><h3>Honest content</h3><p>Prices, ratings and promises on screen come from real data, and don’t contradict each other.</p></li>
+</ol></div></section>
+
+<section id="prompts"><div><h2>Prompts you can paste</h2><p>These work in Claude Code or Codex, with or without a plugin. Replace the part in square brackets.</p>
+<div class="two"><div><h3>Review, without changing anything</h3><div class="code"><pre>Do a UX review of [the sign-up flow]. Don't edit any files.
+Go through it as a first-time visitor on a phone, then with only a keyboard.
+Check: main action, button words, form labels, errors, empty and failed states, feedback, contrast, keyboard access, small screens, and claims with no data behind them.
+For each problem give the file and line, what the person experiences, how serious it is, and the smallest fix.
+Put blocked tasks and wrong information first. Keep matters of taste in a separate list.
+End with what you could not check from the code alone.</pre><button>Copy the review prompt</button></div></div>
+<div><h3>Then fix the findings you agree with</h3><div class="code"><pre>Fix findings [1, 2 and 4] from the review. Leave the others.
+Keep our design system, colours, navigation and working features.
+Don't invent prices, reviews, numbers or policies. Ask me when something is missing.
+Then check each changed screen at 320 px wide and with the keyboard, and tell me what you did not test.</pre><button>Copy the fix prompt</button></div></div></div>
+<h3>How to read the answer</h3>
+<ul><li>Open the line it names. If the problem isn’t there, drop the finding.</li><li>Be wary of findings with no location, such as “improve the visual hierarchy”.</li><li>Ask for the two most serious problems again in a fresh session. If one doesn’t come back, look closer before you fix it.</li></ul></div></section>
+
+<section class="tint"><div><h2>Or use a plugin for UX reviews</h2>
+<p>We make UXPolish, a free, open-source plugin with 259 UX rules for pages, forms, navigation, accessibility, mobile, right-to-left layouts and checkout. Most of the rules were checked against published research. It is plain instructions: it runs no programs and sends nothing anywhere.</p>
+<div class="two"><div><h3>In Claude Code</h3><div class="code"><pre>/plugin marketplace add aseel1/uxpolish
+/plugin install uxpolish@uxpolish</pre><button>Copy the Claude Code commands</button></div>
+<p>Start a new session, then name what to review:</p><div class="code"><pre>/uxpolish:ux-review src/signup</pre><button>Copy the Claude Code review command</button></div>
+<p><a href="https://github.com/aseel1/uxpolish">See the Claude Code source</a></p></div>
+<div><h3>In Codex</h3><div class="code"><pre>codex plugin marketplace add aseel1/uxpolish-codex
+codex plugin add uxpolish@uxpolish</pre><button>Copy the Codex commands</button></div>
+<p>Start a new session, type <strong>$</strong>, pick UXPolish’s <strong>ux-review</strong> skill and name what to review.</p>
+<p><a href="https://github.com/aseel1/uxpolish-codex">See the Codex source</a></p></div></div>
+<h3>When you don’t need it</h3>
+<ul><li>For a single screen, the prompt above may be enough.</li><li>If you only care about the cart and checkout, use the smaller plugin in our <a href="../improve-checkout-claude-code-codex/">checkout guide</a>.</li><li>If you want a new visual style, a design skill suits you better. UXPolish looks after how things work, and in our test it made no difference to how good the shop looked.</li></ul>
+<p>We tested it on our own fictional shop, in Claude Code only. <a href="https://github.com/aseel1/uxpolish-results">Read the results and their limits</a>.</p></div></section>
+
+<section><div><h2>Common questions</h2><div class="two">
+<div><h3>Can Claude Code review a design without code?</h3><p>It can comment on a screenshot you give it, but it can’t check keyboard access, error handling or what a button does from a picture.</p>
+<h3>Will a review change my files?</h3><p>Say “don’t edit any files”, as the first prompt does. The UXPolish review is also written to only read.</p></div>
+<div><h3>Is this an accessibility audit?</h3><p>No. It catches common problems such as missing labels and weak contrast. It doesn’t prove that you meet WCAG or any law.</p>
+<h3>Does it replace user testing?</h3><p>No. Use it to clear out the known problems first, so that time with real people goes on the things only they can show you.</p></div></div></div></section>
+
+<footer><div><p>Made by UXPolish, which also makes the plugins described here. Written with the help of AI. January 2027.</p></div></footer>
+<script>{for(const b of document.querySelectorAll('.code button')){const label=b.textContent;b.addEventListener('click',async()=>{const p=b.previousElementSibling;try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(p);b.textContent='Selected, now copy'}setTimeout(()=>b.textContent=label,2000)})}}</script>
+</body></html>
