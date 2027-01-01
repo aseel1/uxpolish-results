@@ -65,7 +65,7 @@ UXPolish is free and open source under the MIT licence: [github.com/aseel1/uxpol
 /plugin install uxpolish@uxpolish
 ```
 
-For a checklist and prompts you can use on your own store, see [How to improve a store checkout with Claude Code or Codex](https://aseel1.github.io/uxpolish-results/improve-checkout-claude-code-codex/).
+To review any page, form or flow, see [How to do a UX review with Claude Code or Codex](https://aseel1.github.io/uxpolish-results/ux-review-claude-code-codex/). For a checklist and prompts you can use on your own store, see [How to improve a store checkout with Claude Code or Codex](https://aseel1.github.io/uxpolish-results/improve-checkout-claude-code-codex/).
 
 *Written with the help of AI, from the recorded test results.*
 
